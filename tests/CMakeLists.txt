@@ -8,6 +8,11 @@ target_compile_features(tests PRIVATE c_std_23)
 target_compile_options(tests PRIVATE -mavx)
 target_include_directories(tests PRIVATE ..)
 
+# sqrt, sin, cos live in a separate math library on Unix-like systems.
+if(UNIX)
+    target_link_libraries(tests PRIVATE m)
+endif()
+
 # Add warning flags for GCC
 if(CMAKE_C_COMPILER_ID MATCHES "GNU")
     set(WARN_FLAGS
