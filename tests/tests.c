@@ -253,6 +253,15 @@ int main() {
     ASSERT_EQUAL_INT("DOT3", DOT3(((int3){1,2,3}), ((int3){4,5,6})), 32);
     ASSERT_EQUAL_INT("DOT4", DOT4(((int3){1,2,3,4}), ((int3){5,6,7,8})), 70);
 
+    ASSERT_EQUAL_DOUBLE3("CROSS3 x y", CROSS3(((double3){1,0,0}), ((double3){0,1,0})), ((double3){0,0,1}));
+    ASSERT_EQUAL_DOUBLE3("CROSS3 y z", CROSS3(((double3){0,1,0}), ((double3){0,0,1})), ((double3){1,0,0}));
+    ASSERT_EQUAL_DOUBLE3("CROSS3 z x", CROSS3(((double3){0,0,1}), ((double3){1,0,0})), ((double3){0,1,0}));
+    ASSERT_EQUAL_FLOAT3("CROSS3 float3", CROSS3(((float3){1,2,3}), ((float3){4,5,6})), ((float3){-3,6,-3}));
+    ASSERT_BOOL("CROSS3 int3", ARE_EQUAL_VECTOR3(CROSS3(((int3){1,2,3}), ((int3){4,5,6})), ((int3){-3,6,-3})));
+    ASSERT_EQUAL_INT("CROSS3 padding lane", CROSS3(((int3){1,2,3}), ((int3){4,5,6}))[3], 0);
+    ASSERT_EQUAL_DOUBLE4("CROSS3 double4", CROSS3(((double4){1,2,3,1}), ((double4){4,5,6,1})), ((double4){-3,6,-3,0}));
+    ASSERT_EQUAL_INT("CROSS3 orthogonal", DOT3(CROSS3(((int3){1,2,3}), ((int3){4,5,6})), ((int3){1,2,3})), 0);
+
     ASSERT_EQUAL_INT("SQUARED_NORM2", SQUARED_NORM2(((int2){1,2})), 5);
     ASSERT_EQUAL_INT("SQUARED_NORM3", SQUARED_NORM3(((int3){1,2,3})), 14);
 

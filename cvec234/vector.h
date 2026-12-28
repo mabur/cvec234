@@ -38,3 +38,16 @@
 #define ARE_EQUAL_VECTOR2(a,b) ((a)[0]==(b)[0]&&(a)[1]==(b)[1])
 #define ARE_EQUAL_VECTOR3(a,b) ((a)[0]==(b)[0]&&(a)[1]==(b)[1]&&(a)[2]==(b)[2])
 #define ARE_EQUAL_VECTOR4(a,b) ((a)[0]==(b)[0]&&(a)[1]==(b)[1]&&(a)[2]==(b)[2]&&(a)[3]==(b)[3])
+
+#ifdef __cplusplus
+    #include <type_traits>
+    #define CROSS3(a, b) (std::decay_t<decltype(a)>{ \
+            (a)[1] * (b)[2] - (a)[2] * (b)[1], \
+            (a)[2] * (b)[0] - (a)[0] * (b)[2], \
+            (a)[0] * (b)[1] - (a)[1] * (b)[0]})
+#else
+    #define CROSS3(a, b) ((__typeof__(a)){ \
+            (a)[1] * (b)[2] - (a)[2] * (b)[1], \
+            (a)[2] * (b)[0] - (a)[0] * (b)[2], \
+            (a)[0] * (b)[1] - (a)[1] * (b)[0]})
+#endif

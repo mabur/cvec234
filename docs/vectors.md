@@ -53,6 +53,15 @@ double c = DOT3(a, b); // Dot product in three dimensions
 double d = DOT2(a, b); // Dot product in the first two dimensions
 ```
 
+* `CROSS3` calculates the cross product of two 3D vectors, giving a vector of the same type as the first:
+```clike
+double3 a = {1.0, 0.0, 0.0};
+double3 b = {0.0, 1.0, 0.0};
+double3 c = CROSS3(a, b); // Gives {0, 0, 1}
+```
+For 4D vectors it gives the cross product of the first three components, and sets the fourth
+component to 0.
+
 * `NORM2`, `NORM3` calculates the Euclidean norm of a vector like:
 ```clike
 double3 a = {3.0, 4.0, 12.0};
